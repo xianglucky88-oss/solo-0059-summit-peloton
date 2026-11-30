@@ -4,6 +4,7 @@ body { margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); max-width: 1440px; backg
 header { border-bottom: 1px solid #364353; margin-bottom: 1.5rem; padding-bottom: 1.25rem; }
 h1 { font-size: clamp(1.65rem, 4vw, 3.15rem); letter-spacing: -.045em; line-height: 1.13; margin: 0; }
 h2 { font-size: 1rem; margin: 0 0 .7rem; }
+h3 { font-size: .9rem; margin: 1rem 0 .45rem; color: var(--accent); }
 p { margin: .45rem 0; color: #b5c2ce; }
 main { display: grid; align-items: start; grid-template-columns: minmax(0, 1.85fr) minmax(17rem, 1fr); gap: 1.15rem; }
 section { min-width: 0; background: #1a232d; border: 1px solid #364353; border-radius: .85rem; padding: 1rem; }
