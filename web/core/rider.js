@@ -6,5 +6,7 @@ export function createRiders() {
   return athletes.map(([id,name,power,color],index) => ({
     id, name, power, color, position:-index * 2, energy:100, pace:'race',
     fed:false, points:0, finish:null, draft:0, speed:0,
+    coasting:false, braking:false, off:{ status:false, cornerIndex:-1, rejoin:0, reason:'' },
+    cornerLog:new Map(), runoffCorners:new Set(),
   }));
 }
