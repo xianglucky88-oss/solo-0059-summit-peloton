@@ -4,8 +4,10 @@ import { crossingTime } from './crossing.js';
 import { awardSummits } from './sprint.js';
 import { classifyFinish } from './finish.js';
 import { feed } from './feed.js';
+import { updateTeamOrders } from './teamwork.js';
 export function step(state, delta) {
   if (!state.running || completed(state) || delta <= 0) return;
+  updateTeamOrders(state);
   const plans = state.riders.filter(rider => rider.finish === null).map(rider => ({ rider, next:planMotion(rider, state, delta) }));
   const summits = [], finishers = [];
   for (const { rider, next } of plans) {

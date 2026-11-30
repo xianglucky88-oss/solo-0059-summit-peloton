@@ -3,15 +3,15 @@
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>山脊车阵</title>
+            <title>山脊车阵 · 双队赛</title>
             <link rel="stylesheet" href="./style.css">
           </head>
           <body style="--accent:#f6c86a">
-            <header><h1>山脊车阵</h1><p>指挥一名耐力车手在起伏赛道跟车、补给和冲刺，争取总成绩与山顶积分。</p></header>
+            <header><h1>山脊车阵 · 双队赛</h1><p>四人分两队，每队两名车手。指挥自己跟车、补给和冲刺，落后时可叫队友降速接应；队成绩取本队第二人越线时间，个人原始越线时间仍可查询与下载。</p></header>
             <main>
               <section class="stage" aria-label="预览"><figure><figcaption>赛道与车群</figcaption><canvas id="course" width="820" height="410" aria-label="海拔剖面与车手位置"></canvas></figure><dl id="metrics"></dl></section>
               <section class="controls" aria-label="工作区"><fieldset><legend>比赛</legend><button id="start" class="primary">开始比赛</button><button id="reset">重开</button><label>播放速度 <select id="speed"><option value="1">实时</option><option value="3" selected>3 倍</option><option value="8">8 倍</option></select></label></fieldset>
-<fieldset id="commands"><legend>车手指令</legend><button data-pace="save">节能</button><button data-pace="race">巡航</button><button data-pace="attack">进攻</button><button id="feed">补给</button></fieldset><h2>成绩与赛况</h2><ol id="board"></ol><ol id="events"></ol><button id="export">下载成绩 JSON</button></section>
+<fieldset id="commands"><legend>车手指令</legend><button data-pace="save">节能</button><button data-pace="race">巡航</button><button data-pace="attack">进攻</button><button id="feed">补给</button><button id="pickup">叫队友接应</button></fieldset><h2>车队成绩与赛况</h2><ol id="board"></ol><ol id="events"></ol><button id="export">下载成绩 JSON</button></section>
             </main>
             <footer id="status" role="status" aria-live="polite"></footer>
             <script type="module" src="./main.js"></script>

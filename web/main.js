@@ -4,6 +4,7 @@ import { setPace } from './core/pace.js';
 import { feed } from './core/feed.js';
 import { logEvent } from './core/event-log.js';
 import { raceReport } from './core/report.js';
+import { requestPickup } from './core/teamwork.js';
 import { drawCourse } from './ui/course-view.js';
 import { metrics } from './ui/metrics.js';
 import { leaderboard } from './ui/leaderboard.js';
@@ -11,7 +12,7 @@ import { renderEvents } from './ui/events.js';
 import { buttons } from './ui/buttons.js';
 import { animate } from './ui/animation.js';
 import { download } from './ui/download.js';
-const elements=Object.fromEntries(['course','metrics','board','events','start','reset','speed','commands','feed','export','status'].map(id=>[id,document.getElementById(id)]));
+const elements=Object.fromEntries(['course','metrics','board','events','start','reset','speed','commands','feed','pickup','export','status'].map(id=>[id,document.getElementById(id)]));
 let state=createState();
 function render() {
   drawCourse(elements.course,state); metrics(elements.metrics,state);
@@ -23,6 +24,7 @@ elements.start.onclick=()=>{ if (!completed(state)) state.running=!state.running
 elements.reset.onclick=()=>{ state=createState(); render(); };
 elements.commands.addEventListener('click',event=>{ if (event.target.dataset.pace) { setPace(state,event.target.dataset.pace); render(); } });
 elements.feed.onclick=()=>{ if (state.running && feed(state.player,state.course.feed)) logEvent(state,'你已补给。'); render(); };
+elements.pickup.onclick=()=>{ if (state.running) requestPickup(state); render(); };
 elements.export.onclick=()=>{ if (completed(state)) download(raceReport(state)); };
 render();
 animate(delta=>step(state,delta),()=>{ if(state.running || elements.export.disabled && completed(state)) render(); },()=>Number(elements.speed.value));
