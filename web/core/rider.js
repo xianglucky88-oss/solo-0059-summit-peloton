@@ -6,5 +6,7 @@ export function createRiders() {
   return athletes.map(([id,name,power,color],index) => ({
     id, name, power, color, position:-index * 2, energy:100, pace:'race',
     fed:false, points:0, finish:null, draft:0, speed:0,
+    startOffset:0, started:true, startedAt:0, crossing:null,
+    inField:true, stage1Rank:null, stage1Seconds:null, stage1Points:null,
   }));
 }

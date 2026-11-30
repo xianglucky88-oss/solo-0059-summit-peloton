@@ -29,3 +29,7 @@ ol { padding-left: 1.4rem; max-height: 16rem; overflow: auto; }
 audio, video { display: block; width: 100%; margin-top: .6rem; }
 footer { min-height: 2.7rem; padding: .75rem 0; color: var(--accent); }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+.note { font-size: .88rem; color: #c7d3de; margin: 0 0 .45rem; }
+ol.panel { padding-left: 1.4rem; max-height: 15rem; }
+ol.panel li { margin: .12rem 0; }
+#setup input { margin: .2rem 0 .35rem; }

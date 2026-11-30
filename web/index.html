@@ -1,19 +1,32 @@
 <!doctype html>
-        <html lang="zh-CN">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>山脊车阵</title>
-            <link rel="stylesheet" href="./style.css">
-          </head>
-          <body style="--accent:#f6c86a">
-            <header><h1>山脊车阵</h1><p>指挥一名耐力车手在起伏赛道跟车、补给和冲刺，争取总成绩与山顶积分。</p></header>
-            <main>
-              <section class="stage" aria-label="预览"><figure><figcaption>赛道与车群</figcaption><canvas id="course" width="820" height="410" aria-label="海拔剖面与车手位置"></canvas></figure><dl id="metrics"></dl></section>
-              <section class="controls" aria-label="工作区"><fieldset><legend>比赛</legend><button id="start" class="primary">开始比赛</button><button id="reset">重开</button><label>播放速度 <select id="speed"><option value="1">实时</option><option value="3" selected>3 倍</option><option value="8">8 倍</option></select></label></fieldset>
-<fieldset id="commands"><legend>车手指令</legend><button data-pace="save">节能</button><button data-pace="race">巡航</button><button data-pace="attack">进攻</button><button id="feed">补给</button></fieldset><h2>成绩与赛况</h2><ol id="board"></ol><ol id="events"></ol><button id="export">下载成绩 JSON</button></section>
-            </main>
-            <footer id="status" role="status" aria-live="polite"></footer>
-            <script type="module" src="./main.js"></script>
-          </body>
-        </html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>山脊车阵</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body style="--accent:#f6c86a">
+    <header><h1>山脊车阵</h1><p>指挥一名耐力车手在起伏赛道跟车、补给和冲刺，争取总成绩与山顶积分。</p></header>
+    <main>
+      <section class="stage" aria-label="预览"><figure><figcaption>赛道与车群</figcaption><canvas id="course" width="820" height="410" aria-label="海拔剖面与车手位置"></canvas></figure><dl id="metrics"></dl></section>
+      <section class="controls" aria-label="工作区">
+        <fieldset><legend>比赛</legend><button id="start" class="primary">开始比赛</button><button id="reset">重开</button><label>播放速度 <select id="speed"><option value="1">实时</option><option value="3" selected>3 倍</option><option value="8">8 倍</option></select></label></fieldset>
+        <fieldset id="commands"><legend>车手指令</legend><button data-pace="save">节能</button><button data-pace="race">巡航</button><button data-pace="attack">进攻</button><button id="feed">补给</button></fieldset>
+        <fieldset id="setup"><legend>第二站安排</legend>
+          <label>首末发车最大间隔（正整数秒） <input id="interval" type="number" min="1" max="600" step="1" value="12" inputmode="numeric"></label>
+          <button id="advance">进入第二站准备</button><button id="back">查看第一站成绩</button><button id="confirm">确认发车安排</button><button id="next">开始第二站</button>
+        </fieldset>
+        <h2 id="panelTitle">第一站</h2>
+        <p id="panelNote" class="note"></p>
+        <ol id="panelList" class="panel"></ol>
+        <h2>赛况</h2>
+        <ol id="board"></ol>
+        <ol id="events"></ol>
+        <button id="export">下载总成绩 JSON</button>
+      </section>
+    </main>
+    <footer id="status" role="status" aria-live="polite"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
