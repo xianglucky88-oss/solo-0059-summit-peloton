@@ -4,19 +4,24 @@ import { crossingTime } from './crossing.js';
 import { awardSummits } from './sprint.js';
 import { classifyFinish } from './finish.js';
 import { feed } from './feed.js';
+import { chooseRoute, resolveLane } from './lane.js';
 export function step(state, delta) {
   if (!state.running || completed(state) || delta <= 0) return;
-  const plans = state.riders.filter(rider => rider.finish === null).map(rider => ({ rider, next:planMotion(rider, state, delta) }));
+  const active = state.riders.filter(rider => rider.finish === null);
+  const motions = new Map(active.map(rider => [rider, planMotion(rider, state, delta)]));
+  for (const rider of active) chooseRoute(state, rider);
   const summits = [], finishers = [];
-  for (const { rider, next } of plans) {
-    const crossing = at => crossingTime(rider.position, next.position - rider.position, state.elapsed, delta, at);
-    for (const marker of state.course.summits) {
-      const time = crossing(marker.at);
-      if (time !== null) summits.push({ rider, marker, time });
-    }
-    const time = crossing(state.course.length);
+  for (const marker of state.course.summits) summits.push(...resolveLane(state, marker, motions, state.elapsed, delta));
+  for (const [rider, motion] of motions) {
+    const time = crossingTime(motion.from, motion.to - motion.from, state.elapsed, delta, state.course.length);
     if (time !== null) finishers.push({ rider, time });
-    Object.assign(rider, next);
+  }
+  for (const [rider, motion] of motions) {
+    rider.position = motion.to;
+    rider.pace = motion.pace;
+    rider.speed = motion.speed;
+    rider.draft = motion.draft;
+    rider.energy = motion.energy;
     if (rider !== state.player && rider.energy < 72) feed(rider, state.course.feed);
   }
   state.elapsed += delta;

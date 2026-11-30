@@ -3,5 +3,5 @@ export function crossingTime(before, distance, start, delta, marker) {
   return start + delta * (marker - before) / distance;
 }
 export function chronological(left, right) {
-  return left.time - right.time || left.rider.id.localeCompare(right.rider.id);
+  return left.time - right.time || (left.rider.order ?? 0) - (right.rider.order ?? 0) || left.rider.id.localeCompare(right.rider.id);
 }
