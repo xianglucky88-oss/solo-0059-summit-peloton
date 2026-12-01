@@ -1,9 +1,12 @@
+export function officialTime(rider) {
+  return rider.finish === null ? null : rider.finish + rider.penalty;
+}
 export function finishOrder(riders) {
   return [...riders].sort((a,b) => {
     if (a.finish === null && b.finish === null) return b.position - a.position;
-    return (a.finish ?? Infinity) - (b.finish ?? Infinity) || a.id.localeCompare(b.id);
+    return (officialTime(a) ?? Infinity) - (officialTime(b) ?? Infinity) || a.id.localeCompare(b.id);
   });
 }
 export function mountainOrder(riders) {
-  return [...riders].sort((a,b) => b.points - a.points || (a.finish ?? Infinity) - (b.finish ?? Infinity) || a.id.localeCompare(b.id));
+  return [...riders].sort((a,b) => b.points - a.points || (officialTime(a) ?? Infinity) - (officialTime(b) ?? Infinity) || a.id.localeCompare(b.id));
 }
