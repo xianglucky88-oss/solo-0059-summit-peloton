@@ -1,7 +1,5 @@
+import { groundGradeAt } from './road.js';
+// 地面坡度（与方向无关）；车手实际面对的坡度请用 road.js 的 signedGradeAt
 export function gradeAt(course, position) {
-  for (let index = course.grades.length - 1; index >= 0; index--) {
-    const [start, grade] = course.grades[index];
-    if (position >= start) return grade;
-  }
-  return course.grades[0][1];
+  return groundGradeAt(course, position);
 }

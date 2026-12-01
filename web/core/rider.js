@@ -4,7 +4,8 @@ const athletes = [
 ];
 export function createRiders() {
   return athletes.map(([id,name,power,color],index) => ({
-    id, name, power, color, position:-index * 2, energy:100, pace:'race',
+    id, name, power, color, position:-index * 2, leg:'out', lane:0, energy:100, pace:'race',
     fed:false, points:0, finish:null, draft:0, speed:0,
+    overtake:null, // null=未请求；waiting=等空档；pulling=正在借道；passing=已并肩；done=已超完并回
   }));
 }
