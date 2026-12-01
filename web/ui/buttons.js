@@ -9,4 +9,6 @@ export function buttons(elements,state) {
     button.disabled=state.player.finish !== null;
     button.setAttribute('aria-pressed',String(button.dataset.pace===state.player.pace));
   }
+  const locked = state.running || state.elapsed > 0;
+  for (const input of document.querySelectorAll('input[name="mode"]')) input.disabled = locked;
 }

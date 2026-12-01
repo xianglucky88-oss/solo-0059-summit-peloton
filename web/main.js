@@ -12,7 +12,11 @@ import { buttons } from './ui/buttons.js';
 import { animate } from './ui/animation.js';
 import { download } from './ui/download.js';
 const elements=Object.fromEntries(['course','metrics','board','events','start','reset','speed','commands','feed','export','status'].map(id=>[id,document.getElementById(id)]));
-let state=createState();
+const modeInputs=document.querySelectorAll('input[name="mode"]');
+function selectedMode() {
+  return [...modeInputs].find(input => input.checked)?.value ?? 'normal';
+}
+let state=createState(selectedMode());
 function render() {
   drawCourse(elements.course,state); metrics(elements.metrics,state);
   leaderboard(elements.board,state); renderEvents(elements.events,state.events); buttons(elements,state);
@@ -20,7 +24,12 @@ function render() {
   if (elements.status.textContent!==status) elements.status.textContent=status;
 }
 elements.start.onclick=()=>{ if (!completed(state)) state.running=!state.running; render(); };
-elements.reset.onclick=()=>{ state=createState(); render(); };
+elements.reset.onclick=()=>{ state=createState(selectedMode()); render(); };
+// 仅发车前可切换模式；切换即按所选模式重开待命状态。
+modeInputs.forEach(input => input.addEventListener('change',()=>{
+  if (state.elapsed === 0 && !state.running) state=createState(selectedMode());
+  render();
+}));
 elements.commands.addEventListener('click',event=>{ if (event.target.dataset.pace) { setPace(state,event.target.dataset.pace); render(); } });
 elements.feed.onclick=()=>{ if (state.running && feed(state.player,state.course.feed)) logEvent(state,'你已补给。'); render(); };
 elements.export.onclick=()=>{ if (completed(state)) download(raceReport(state)); };

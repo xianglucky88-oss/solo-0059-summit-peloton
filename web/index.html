@@ -10,7 +10,7 @@
             <header><h1>山脊车阵</h1><p>指挥一名耐力车手在起伏赛道跟车、补给和冲刺，争取总成绩与山顶积分。</p></header>
             <main>
               <section class="stage" aria-label="预览"><figure><figcaption>赛道与车群</figcaption><canvas id="course" width="820" height="410" aria-label="海拔剖面与车手位置"></canvas></figure><dl id="metrics"></dl></section>
-              <section class="controls" aria-label="工作区"><fieldset><legend>比赛</legend><button id="start" class="primary">开始比赛</button><button id="reset">重开</button><label>播放速度 <select id="speed"><option value="1">实时</option><option value="3" selected>3 倍</option><option value="8">8 倍</option></select></label></fieldset>
+              <section class="controls" aria-label="工作区"><fieldset><legend>比赛</legend><div id="mode" role="radiogroup" aria-label="比赛模式"><label><input type="radio" name="mode" value="normal" checked> 普通赛</label><label><input type="radio" name="mode" value="visual"> 目视赛（120 米视线，地形遮挡）</label></div><button id="start" class="primary">开始比赛</button><button id="reset">重开</button><label>播放速度 <select id="speed"><option value="1">实时</option><option value="3" selected>3 倍</option><option value="8">8 倍</option></select></label></fieldset>
 <fieldset id="commands"><legend>车手指令</legend><button data-pace="save">节能</button><button data-pace="race">巡航</button><button data-pace="attack">进攻</button><button id="feed">补给</button></fieldset><h2>成绩与赛况</h2><ol id="board"></ol><ol id="events"></ol><button id="export">下载成绩 JSON</button></section>
             </main>
             <footer id="status" role="status" aria-live="polite"></footer>
