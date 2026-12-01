@@ -3,6 +3,7 @@ import { logEvent, raceMessage } from './event-log.js';
 const awards = [5,3,1];
 export function awardSummits(state, crossings) {
   for (const { rider, marker, time } of crossings.sort(chronological)) {
+    if (rider.out !== null) continue;
     const arrivals = state.summits.get(marker.at);
     const points = awards[arrivals.length] ?? 0;
     arrivals.push(rider.id);

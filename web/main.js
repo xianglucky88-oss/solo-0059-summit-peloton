@@ -11,16 +11,20 @@ import { renderEvents } from './ui/events.js';
 import { buttons } from './ui/buttons.js';
 import { animate } from './ui/animation.js';
 import { download } from './ui/download.js';
-const elements=Object.fromEntries(['course','metrics','board','events','start','reset','speed','commands','feed','export','status'].map(id=>[id,document.getElementById(id)]));
-let state=createState();
+const elements=Object.fromEntries(['course','metrics','board','events','start','reset','speed','commands','feed','export','status','mode'].map(id=>[id,document.getElementById(id)]));
+let state=createState(elements.mode.value);
 function render() {
   drawCourse(elements.course,state); metrics(elements.metrics,state);
   leaderboard(elements.board,state); renderEvents(elements.events,state.events); buttons(elements,state);
-  const status=completed(state) ? '全部车手已完赛。' : state.running ? '比赛进行中。' : state.elapsed ? '比赛已暂停。' : '车手在起点待命。';
+  let status;
+  if (completed(state)) status='全部车手已结束（完赛或被关门淘汰）。';
+  else if (state.running) status=state.player.out ? `你已在${state.player.out.summit}被淘汰，可继续观看余下比赛。` : '比赛进行中。';
+  else status=state.elapsed ? '比赛已暂停，关门计时同步暂停。' : '车手在起点待命。';
   if (elements.status.textContent!==status) elements.status.textContent=status;
 }
 elements.start.onclick=()=>{ if (!completed(state)) state.running=!state.running; render(); };
-elements.reset.onclick=()=>{ state=createState(); render(); };
+elements.reset.onclick=()=>{ state=createState(elements.mode.value); render(); };
+elements.mode.onchange=()=>{ state=createState(elements.mode.value); render(); };
 elements.commands.addEventListener('click',event=>{ if (event.target.dataset.pace) { setPace(state,event.target.dataset.pace); render(); } });
 elements.feed.onclick=()=>{ if (state.running && feed(state.player,state.course.feed)) logEvent(state,'你已补给。'); render(); };
 elements.export.onclick=()=>{ if (completed(state)) download(raceReport(state)); };

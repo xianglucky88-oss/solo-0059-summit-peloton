@@ -1,9 +1,24 @@
-export function markers(context, course, layout) {
+import { gateStatus } from '../core/gate.js';
+
+export function markers(context, course, layout, state) {
   context.font = '14px system-ui';
   context.textAlign = 'center';
   for (const { at,name } of course.summits) {
     const x = layout.x(at);
-    context.fillStyle = '#f6c86a'; context.fillText(name,x,34);
+    let color = '#f6c86a';
+    let label = name;
+    if (state?.mode === 'cutoff') {
+      const gate = state.gates.get(at);
+      const status = gateStatus(gate, state.elapsed);
+      if (status === 'open') {
+        color = '#76d7b5';
+        label = `${name} 关门剩 ${Math.max(0, gate.close - state.elapsed).toFixed(1)}s`;
+      } else if (status === 'closed') {
+        color = '#e97878';
+        label = `${name} 已关门`;
+      }
+    }
+    context.fillStyle = color; context.fillText(label,x,34);
     context.fillRect(x,48,1,context.canvas.height-104);
   }
   context.fillStyle = '#76d7b5';
