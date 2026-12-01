@@ -1,12 +1,14 @@
 import { completed } from './state.js';
-import { planMotion } from './step-motion.js';
+import { planRider } from './incident.js';
 import { crossingTime } from './crossing.js';
 import { awardSummits } from './sprint.js';
 import { classifyFinish } from './finish.js';
 import { feed } from './feed.js';
 export function step(state, delta) {
   if (!state.running || completed(state) || delta <= 0) return;
-  const plans = state.riders.filter(rider => rider.finish === null).map(rider => ({ rider, next:planMotion(rider, state, delta) }));
+  const plans = state.riders
+    .filter(rider => rider.finish === null && !rider.dnf)
+    .map(rider => ({ rider, next:planRider(rider, state, delta) }));
   const summits = [], finishers = [];
   for (const { rider, next } of plans) {
     const crossing = at => crossingTime(rider.position, next.position - rider.position, state.elapsed, delta, at);
@@ -17,7 +19,7 @@ export function step(state, delta) {
     const time = crossing(state.course.length);
     if (time !== null) finishers.push({ rider, time });
     Object.assign(rider, next);
-    if (rider !== state.player && rider.energy < 72) feed(rider, state.course.feed);
+    if (rider !== state.player && rider.energy < 72 && rider.incident === null) feed(rider, state.course.feed);
   }
   state.elapsed += delta;
   awardSummits(state, summits);

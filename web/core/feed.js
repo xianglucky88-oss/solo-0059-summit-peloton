@@ -1,6 +1,6 @@
 import { refuel } from './energy.js';
 export function canFeed(rider, zone) {
-  return !rider.fed && rider.finish === null && rider.position >= zone.start && rider.position < zone.end;
+  return !rider.fed && !rider.dnf && rider.incident === null && rider.finish === null && rider.position >= zone.start && rider.position < zone.end;
 }
 export function feed(rider, zone) {
   if (!canFeed(rider, zone)) return false;

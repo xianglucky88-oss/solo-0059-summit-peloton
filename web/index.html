@@ -11,6 +11,7 @@
             <main>
               <section class="stage" aria-label="预览"><figure><figcaption>赛道与车群</figcaption><canvas id="course" width="820" height="410" aria-label="海拔剖面与车手位置"></canvas></figure><dl id="metrics"></dl></section>
               <section class="controls" aria-label="工作区"><fieldset><legend>比赛</legend><button id="start" class="primary">开始比赛</button><button id="reset">重开</button><label>播放速度 <select id="speed"><option value="1">实时</option><option value="3" selected>3 倍</option><option value="8">8 倍</option></select></label></fieldset>
+<fieldset id="incidentSetup"><legend>赛前爆胎设置</legend><label>车手 <select id="incidentRider"></select></label><label>爆胎里程 <input id="punctureAt" type="number" min="1" step="1"> m</label><button id="armPuncture">指定爆胎</button></fieldset><fieldset id="incidentActions"><legend>故障指令</legend><button id="changeBike">申请换车</button><button id="retire">退赛</button></fieldset>
 <fieldset id="commands"><legend>车手指令</legend><button data-pace="save">节能</button><button data-pace="race">巡航</button><button data-pace="attack">进攻</button><button id="feed">补给</button></fieldset><h2>成绩与赛况</h2><ol id="board"></ol><ol id="events"></ol><button id="export">下载成绩 JSON</button></section>
             </main>
             <footer id="status" role="status" aria-live="polite"></footer>

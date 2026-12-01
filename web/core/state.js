@@ -7,5 +7,5 @@ export function createState() {
   };
 }
 export function completed(state) {
-  return state.riders.every(rider => rider.finish !== null);
+  return state.riders.every(rider => rider.finish !== null || rider.dnf);
 }
