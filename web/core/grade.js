@@ -1,7 +1,8 @@
+import { profileFor, pieceAt, evaluateGrade } from './profile.js';
+
+/** Grade of the surface actually ridden at a given mileage, including transitions. */
 export function gradeAt(course, position) {
-  for (let index = course.grades.length - 1; index >= 0; index--) {
-    const [start, grade] = course.grades[index];
-    if (position >= start) return grade;
-  }
-  return course.grades[0][1];
+  const profile = profileFor(course);
+  const at = Math.max(0, Math.min(course.length, position));
+  return evaluateGrade(pieceAt(profile, at), at);
 }

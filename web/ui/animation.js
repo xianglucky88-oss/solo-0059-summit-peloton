@@ -1,12 +1,18 @@
+/**
+ * Drives the race from real time.  Each frame's real delta is scaled by the
+ * selected playback rate and handed to `advance` as a single chunk; the
+ * simulation itself always runs the same fixed slices, so the rate never
+ * alters energy cost, summit order or finishing times.
+ */
 export function animate(advance, render, rate) {
-  const quantum=.08;
-  let previous=null, credit=0;
+  let previous = null;
   function frame(now) {
-    if (previous !== null) credit += Math.min(.12,(now-previous)/1000)*rate();
-    previous=now;
-    let changed=false;
-    while (credit >= quantum) { advance(quantum); credit-=quantum; changed=true; }
-    if (changed) render();
+    if (previous !== null) {
+      const elapsed = Math.min(0.12, (now - previous) / 1000);
+      const delta = elapsed * rate();
+      if (delta > 0 && advance(delta)) render();
+    }
+    previous = now;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
