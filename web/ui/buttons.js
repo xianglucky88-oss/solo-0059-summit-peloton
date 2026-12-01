@@ -9,4 +9,7 @@ export function buttons(elements,state) {
     button.disabled=state.player.finish !== null;
     button.setAttribute('aria-pressed',String(button.dataset.pace===state.player.pace));
   }
+  elements.left.disabled=state.player.finish !== null;
+  elements.right.disabled=state.player.finish !== null;
+  elements.center.disabled=state.player.finish !== null;
 }

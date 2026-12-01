@@ -28,4 +28,9 @@ output { color: var(--accent); font-variant-numeric: tabular-nums; }
 ol { padding-left: 1.4rem; max-height: 16rem; overflow: auto; }
 audio, video { display: block; width: 100%; margin-top: .6rem; }
 footer { min-height: 2.7rem; padding: .75rem 0; color: var(--accent); }
+.hint { font-size: .85rem; color: #8fa0af; }
+.tone-good { color: #76d7b5; }
+.tone-bad { color: #e08282; }
+.tone-warn { color: #f6c86a; }
+.tone-neutral { color: #b5c2ce; }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
