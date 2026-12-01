@@ -26,6 +26,10 @@ dl { display: grid; grid-template-columns: 1fr auto; row-gap: .22rem; margin: .6
 dd { margin: 0; font-variant-numeric: tabular-nums; }
 output { color: var(--accent); font-variant-numeric: tabular-nums; }
 ol { padding-left: 1.4rem; max-height: 16rem; overflow: auto; }
-audio, video { display: block; width: 100%; margin-top: .6rem; }
+ol.team-detail { max-height: 8rem; margin: .2rem 0 .6rem; }
+li.team-head { font-weight: 650; color: var(--accent); list-style: none; margin-left: -1rem; }
+dl dt.metric-head { color: var(--accent); font-weight: 650; margin-top: .45rem; grid-column: 1 / -1; }
+#selectrider button[aria-pressed=true], #relaycommands button { border-color: var(--accent); }
+a, video { display: block; width: 100%; margin-top: .6rem; }
 footer { min-height: 2.7rem; padding: .75rem 0; color: var(--accent); }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
