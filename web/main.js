@@ -7,15 +7,16 @@ import { raceReport } from './core/report.js';
 import { drawCourse } from './ui/course-view.js';
 import { metrics } from './ui/metrics.js';
 import { leaderboard } from './ui/leaderboard.js';
+import { segmentTable } from './ui/segment-table.js';
 import { renderEvents } from './ui/events.js';
 import { buttons } from './ui/buttons.js';
 import { animate } from './ui/animation.js';
 import { download } from './ui/download.js';
-const elements=Object.fromEntries(['course','metrics','board','events','start','reset','speed','commands','feed','export','status'].map(id=>[id,document.getElementById(id)]));
+const elements=Object.fromEntries(['course','metrics','board','segment-board','events','start','reset','speed','commands','feed','export','status'].map(id=>[id,document.getElementById(id)]));
 let state=createState();
 function render() {
   drawCourse(elements.course,state); metrics(elements.metrics,state);
-  leaderboard(elements.board,state); renderEvents(elements.events,state.events); buttons(elements,state);
+  leaderboard(elements.board,state); segmentTable(elements['segment-board'],state); renderEvents(elements.events,state.events); buttons(elements,state);
   const status=completed(state) ? '全部车手已完赛。' : state.running ? '比赛进行中。' : state.elapsed ? '比赛已暂停。' : '车手在起点待命。';
   if (elements.status.textContent!==status) elements.status.textContent=status;
 }
